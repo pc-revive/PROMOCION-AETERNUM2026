@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AETÉRNUM 2026 · Invitación de Graduación</title>
+<meta name="theme-color" content="#3a0612">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--vino:#4a0a1a;--vino2:#2b0510;--rojo:#b3122b;--oro:#e2b556;--blanco:#fff7ec}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Montserrat,system-ui,sans-serif;color:var(--blanco);background:radial-gradient(ellipse at 50% 0,var(--vino),var(--vino2) 50%,#050203) fixed;min-height:100vh;padding-bottom:96px;overflow-x:hidden}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;perspective:1100px}
+.page{display:none;padding:20px 16px 30px;max-width:760px;margin:0 auto}
+.page.on{display:block;animation:ent .8s cubic-bezier(.2,.8,.2,1)}
+@keyframes ent{from{opacity:0;transform:rotateY(-14deg) translateX(40px) scale(.95)}}
+h1,h2{font-family:Cinzel,Georgia,serif;text-align:center}
+.oro{background:linear-gradient(100deg,#8a5a12,#ffe9a6 25%,#e2b556 45%,#fff3c4 55%,#a8741f 80%,#ffe9a6);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brillo 5s linear infinite}
+@keyframes brillo{to{background-position:-250% 0}}
+.ext{filter:drop-shadow(0 1px 0 #8a5a12) drop-shadow(0 2px 0 #7a4d0c) drop-shadow(0 3px 0 #5e3a08) drop-shadow(0 4px 0 #3d2405) drop-shadow(0 12px 12px #000c)}
+.hero{text-align:center;padding:22px 0 6px;transform-style:preserve-3d}
+.hero h1{font-size:clamp(2.4rem,13.5vw,4.8rem);font-weight:900;letter-spacing:.04em;line-height:1.05;transition:transform .15s}
+.lema{margin-top:8px;font-weight:800;letter-spacing:.2em;font-size:.9rem}
+.sub{margin-top:8px;opacity:.85;font-size:.95rem;text-align:center}
+.escudo{width:min(58vw,220px);aspect-ratio:1;margin:0 auto 10px;position:relative;filter:drop-shadow(0 0 26px rgba(226,181,86,.55));animation:flota 5s ease-in-out infinite}
+.escudo img{width:100%;height:100%;object-fit:contain}
+@keyframes flota{50%{transform:translateY(-10px)}}
+.coin{width:110px;height:110px;margin:22px auto 8px;position:relative;transform-style:preserve-3d;animation:giro 7s linear infinite}
+.coin i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#e2b556 45%,#8a5a12);border:3px solid #a8741f;display:flex;align-items:center;justify-content:center;font:900 1.7rem Cinzel,serif;font-style:normal;color:#4a0a1a}
+.coin i.b{transform:translateZ(-6px) rotateY(180deg)}
+@keyframes giro{to{transform:rotateY(360deg)}}
+.ph{position:relative;width:100%;aspect-ratio:4/3;border-radius:18px;overflow:hidden;border:2px solid var(--oro);background:repeating-linear-gradient(45deg,#3a0612,#3a0612 12px,#2b0510 12px,#2b0510 24px);box-shadow:0 0 0 5px rgba(226,181,86,.15),0 20px 40px rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-size:.75rem;color:var(--oro)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph.v{aspect-ratio:3/4}.ph.w{aspect-ratio:16/10}
+.tilt{transform-style:preserve-3d;transition:transform .2s ease-out;will-change:transform;position:relative}
+.tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(255,240,190,.28),transparent 55%);opacity:var(--go,0);transition:opacity .3s}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;margin:22px 0}
+.btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:88px;padding:14px 10px;border-radius:18px;border:2px solid var(--oro);font:800 1.15rem Cinzel,serif;color:var(--blanco);cursor:pointer;text-decoration:none;text-align:center;position:relative;overflow:hidden;background:linear-gradient(170deg,#d01c38,var(--vino));box-shadow:0 7px 0 #1a0309,0 14px 22px #000a,inset 0 1px 0 rgba(255,255,255,.4);transition:transform .12s,box-shadow .12s}
+.btn small{font:600 .72rem Montserrat,sans-serif;opacity:.85}
+.btn::after{content:"";position:absolute;top:0;left:-70%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);animation:barrido 4s infinite}
+@keyframes barrido{55%,100%{left:150%}}
+.btn:active{transform:translateY(6px);box-shadow:0 1px 0 #1a0309,0 4px 8px #000a}
+.btn.oro{background:linear-gradient(170deg,#f6d983,#a8741f);color:#2b0510;border-color:#fff3c4;-webkit-text-fill-color:#2b0510;animation:none}
+.btn.neg{background:linear-gradient(170deg,#2a1319,#000)}
+.btn.full{grid-column:1/-1}
+.card{background:linear-gradient(160deg,rgba(74,10,26,.88),rgba(10,5,7,.88));border:1.5px solid var(--oro);border-radius:22px;padding:24px 18px;margin:20px 0;box-shadow:0 18px 36px rgba(0,0,0,.6);text-align:center}
+.card h2{font-size:1.45rem;margin-bottom:10px}
+.card p{line-height:1.65;margin:8px 0}
+.sep{height:3px;margin:16px auto;width:60%;background:linear-gradient(90deg,transparent,var(--oro),transparent)}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.cd div{background:#000a;border:1.5px solid var(--oro);border-radius:14px;padding:12px 2px;box-shadow:0 5px 0 #000}
+.cd b{display:block;font:900 1.9rem Cinzel,serif;color:var(--oro)}
+.cd small{font-size:.65rem;letter-spacing:.1em;opacity:.8}
+.dato{text-align:left;background:#0007;border-left:4px solid var(--oro);border-radius:12px;padding:12px 14px;margin:10px 0}
+.dato b{display:block;color:var(--oro);font-family:Cinzel,serif}
+.tl{text-align:left;border-left:3px solid var(--oro);margin:14px 6px 0 14px;padding-left:18px}
+.tl div{position:relative;margin-bottom:16px}
+.tl div::before{content:"";position:absolute;left:-27px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--rojo);border:2px solid var(--oro);box-shadow:0 0 10px var(--oro)}
+.tl b{color:var(--oro)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.lista{list-style:none;counter-reset:n;text-align:left;margin-top:12px}
+.lista li{counter-increment:n;display:flex;gap:12px;align-items:baseline;padding:9px 4px;border-bottom:1px dashed #e2b55655;font-size:.92rem;opacity:0;transform:translateX(-24px);transition:.6s calc(var(--i)*45ms)}
+.lista li::before{content:counter(n,decimal-leading-zero);font:700 .8rem Cinzel,serif;color:var(--oro);min-width:22px}
+.lista.in li{opacity:1;transform:none}
+.lista b{font-weight:800}
+.refl{font-family:Georgia,serif;font-style:italic;line-height:1.8}
+.refl em{display:block;margin-top:14px;font-style:normal;font-family:Cinzel,serif;color:var(--oro);font-size:1.05rem}
+input,select{width:100%;padding:15px;margin:7px 0;border-radius:14px;border:2px solid var(--oro);background:#0009;color:#fff;font:600 1rem Montserrat,sans-serif}
+.back{display:block;margin:0 0 6px;color:var(--oro);font-weight:800;background:none;border:0;font-size:1rem;cursor:pointer;padding:8px 0}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;gap:6px;padding:9px 8px calc(9px + env(safe-area-inset-bottom,0px));background:linear-gradient(0deg,#000,#1d0309);border-top:2px solid var(--oro);box-shadow:0 -8px 24px #000a}
+nav button{flex:1;border:0;border-radius:12px;padding:14px 0;background:transparent;color:var(--blanco);font:800 .74rem Montserrat,sans-serif;cursor:pointer;transition:.25s}
+nav button.on{background:linear-gradient(170deg,#d01c38,var(--vino));box-shadow:0 4px 0 #1a0309,0 0 14px var(--oro);color:var(--oro);transform:translateY(-3px)}
+.rv{opacity:0;transform:translateY(34px) rotateX(10deg);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+#toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-120px);z-index:20;background:var(--oro);color:#2b0510;font-weight:800;padding:12px 20px;border-radius:30px;transition:.5s}
+#toast.s{transform:translate(-50%,0)}
+@media(min-width:700px){.btns{grid-template-columns:repeat(3,1fr)}.btn.full{grid-column:auto}.lista{columns:2;column-gap:24px}.lista li{break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.lista li{opacity:1;transform:none}}
+
+.ph img{cursor:zoom-in}
+.visor{position:fixed;inset:0;z-index:50;background:rgba(5,2,3,.95);display:none;align-items:center;justify-content:center;padding:16px}
+.visor.on{display:flex;animation:zoom .3s}
+@keyframes zoom{from{opacity:0;transform:scale(.92)}}
+.visor img{max-width:100%;max-height:82vh;object-fit:contain;border:2px solid var(--oro);border-radius:12px;box-shadow:0 0 40px rgba(226,181,86,.4)}
+.visor button{position:absolute;width:54px;height:54px;border-radius:50%;border:2px solid var(--oro);background:#2b0510;color:var(--oro);font-size:1.8rem;cursor:pointer;box-shadow:0 4px 0 #000}
+.visor button:active{transform:translateY(3px);box-shadow:none}
+.v-x{top:calc(14px + env(safe-area-inset-top,0px));right:14px}
+.v-p{left:8px;top:50%;margin-top:-27px}
+.v-n{right:8px;top:50%;margin-top:-27px}
+
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div id="toast"></div>
+<main>
+
+<section class="page on" id="inicio">
+  <div class="hero" id="hero">
+    <!-- Escudo: coloca fotos/escudo.png -->
+    <div class="escudo"><img src="fotos/escudo.png" alt="Escudo AETÉRNUM" onerror="this.remove()"></div>
+    <h1 class="oro ext" id="tit">AETÉRNUM</h1>
+    <p class="lema oro">PARA TODA LA ETERNIDAD</p>
+    <div class="coin" id="coin"></div>
+    <p class="sub">Promoción de Bachilleres<br>Colegio “25 de Mayo” · Sopachuy</p>
+  </div>
+
+  <div class="btns">
+    <button class="btn oro full tilt" data-go="invitacion">Invitación<small>Acto de graduación</small></button>
+    <button class="btn tilt" data-go="a">6to A<small id="ca"></small></button>
+    <button class="btn tilt" data-go="b">6to B<small id="cb"></small></button>
+    <button class="btn neg tilt" data-go="colegio">Colegio<small>25 de Mayo</small></button>
+    <button class="btn neg tilt" data-go="galeria">Galería<small>Recuerdos</small></button>
+    <button class="btn oro full tilt" data-go="confirmar">Confirmar asistencia<small>Por WhatsApp</small></button>
+  </div>
+
+  <!-- FOTO PRINCIPAL: fotos/portada.jpg -->
+  <div class="ph w tilt rv"><img src="Promocion.jpeg" alt="Foto de la promoción" onerror="this.remove()">Foto de la promoción · fotos/portada.jpg</div>
+
+  <div class="card rv">
+    <h2 class="oro">Faltan</h2>
+    <div class="cd"><div><b id="d">0</b><small>DÍAS</small></div><div><b id="h">0</b><small>HORAS</small></div><div><b id="m">0</b><small>MIN</small></div><div><b id="s">0</b><small>SEG</small></div></div>
+    <p style="margin-top:14px">Viernes 11 de diciembre · 8:00 a.m.</p>
+  </div>
+</section>
+
+<section class="page" id="invitacion">
+  <button class="back" data-go="inicio">← Volver al inicio</button>
+  <div class="card tilt rv" style="border-width:3px">
+    <p style="letter-spacing:.25em;font-size:.75rem">INVITACIÓN DIGITAL</p>
+    <h1 class="oro ext" style="font-size:2.7rem;margin:8px 0">AETÉRNUM</h1>
+    <p class="lema oro" style="font-size:.78rem">PARA TODA LA ETERNIDAD</p>
+    <div class="sep"></div>
+    <p>La promoción <b class="oro">AETÉRNUM 2026</b> del Colegio “25 de Mayo” tiene el honor de invitar a padres de familia, autoridades, plantel docente y amigos al</p>
+    <h2 class="oro" style="margin-top:12px">Acto de Graduación de los Bachilleres</h2>
+    <p>y a la</p>
+    <h2 class="oro">Entrega de Títulos de Bachiller Técnico Humanístico (BTH)</h2>
+    <p>Carrera de <b>Sistemas Informáticos</b> · Técnicos Medios de todos los egresados.</p>
+    <div class="sep"></div>
+    <p class="refl">“Hoy no nos despedimos, hoy comenzamos a ser recuerdo.”</p>
+  </div>
+
+  <div class="card rv">
+    <h2 class="oro">Datos del evento</h2>
+    <div class="dato"><b>Fecha</b>Viernes 11 de diciembre de 2026</div>
+    <div class="dato"><b>Hora</b>8:00 a.m. · Se ruega puntualidad</div>
+    <div class="dato"><b>Lugar</b>Colegio “25 de Mayo”<br>Municipio de Sopachuy, Provincia Belisario Boeto, Chuquisaca</div>
+    <div class="dato"><b>Ingreso</b>Libre para familiares e invitados, hasta completar el aforo</div>
+    <div class="dato"><b>Vestimenta</b>Formal</div>
+    <a class="btn oro" style="margin-top:14px" target="_blank" rel="noopener" href="https://maps.app.goo.gl/cMxxChaerDgWpxgV8">Cómo llegar<small>Abrir en Google Maps</small></a>
+  </div>
+
+  <div class="card rv">
+    <h2 class="oro">Programa</h2>
+    <div class="tl">
+      <div><b>8:00</b> · Recepción de invitados</div>
+      <div><b>8:30</b> · Himnos y palabras de bienvenida</div>
+      <div><b>9:00</b> · Acto de graduación de bachilleres</div>
+      <div><b>10:00</b> · Entrega de títulos BTH Sistemas Informáticos</div>
+      <div><b>10:30</b> · Mensaje de la promoción y brindis</div>
+    </div>
+  </div>
+  <div class="btns"><button class="btn tilt" id="share">Compartir<small>Enviar invitación</small></button><button class="btn oro tilt" data-go="confirmar">Confirmar<small>Asistencia</small></button></div>
+</section>
+
+<section class="page" id="a">
+  <button class="back" data-go="inicio">← Volver al inicio</button>
+  <h1 class="oro ext" style="font-size:2.8rem">6to “A”</h1>
+  <p class="sub">Promoción AETÉRNUM 2026</p>
+  <div class="ph w tilt rv" style="margin-top:16px"><img src="A.jpeg" alt="Foto 6to A" onerror="this.remove()">Foto del curso · fotos/6a-curso.jpg</div>
+  <div class="card rv"><h2 class="oro">Nuestros egresados</h2><ul class="lista" id="la"></ul></div>
+  <div class="card rv"><h2 class="oro">Reflexión de 6to A</h2>
+    <p class="refl">Llegamos siendo niños con mochilas grandes y sueños pequeños. Hoy nos vamos con los sueños enormes y el corazón lleno de aulas, recreos, risas y desvelos.<br><br>Gracias a nuestros padres, que nos sostuvieron en cada paso, y a nuestros profesores, que creyeron en nosotros cuando ni nosotros lo hacíamos.<br><br>Seis años después entendemos que lo más valioso de este colegio fue la familia que formamos.<em>Somos 6to A. Somos AETÉRNUM.</em></p></div>
+  <div class="grid" id="ga"></div>
+</section>
+
+<section class="page" id="b">
+  <button class="back" data-go="inicio">← Volver al inicio</button>
+  <h1 class="oro ext" style="font-size:2.8rem">6to “B”</h1>
+  <p class="sub">Promoción AETÉRNUM 2026</p>
+  <div class="ph w tilt rv" style="margin-top:16px"><img src="B.jpeg" alt="Foto 6to B" onerror="this.remove()">Foto del curso · fotos/6b-curso.jpg</div>
+  <div class="card rv"><h2 class="oro">Nuestros egresados</h2><ul class="lista" id="lb"></ul></div>
+  <div class="card rv"><h2 class="oro">Reflexión de 6to B</h2>
+    <p class="refl">Cada pupitre guarda una historia, cada pasillo una risa y cada profesor una enseñanza que nos acompañará siempre.<br><br>Fuimos distintos, a veces tercos, muchas veces cansados, pero siempre juntos. Aprendimos que se llega más lejos cuando nadie camina solo.<br><br>Hoy cerramos una etapa con lágrimas y orgullo. Lo vivido aquí no se termina, solo cambia de lugar: se queda en nosotros.<em>Somos 6to B. Somos AETÉRNUM.</em></p></div>
+  <div class="grid" id="gb"></div>
+</section>
+
+<section class="page" id="colegio">
+  <button class="back" data-go="inicio">← Volver al inicio</button>
+  <h1 class="oro ext" style="font-size:2.2rem">Colegio “25 de Mayo”</h1>
+  <p class="sub">Sopachuy</p>
+  <div class="ph w tilt rv" style="margin-top:16px"><img src="colegio.jpg" alt="Colegio 25 de Mayo" onerror="this.remove()">Foto del colegio · fotos/colegio.jpg</div>
+  <div class="card rv"><h2 class="oro">Nuestra casa de estudios</h2>
+    <p>Aquí se formaron los bachilleres de la promoción AETÉRNUM. Escribe la historia, el año de fundación y los logros del colegio.</p>
+    <div class="grid"><div class="ph v tilt"><img src="fotos/colegio2.jpg" alt="" onerror="this.remove()">fotos/colegio2.jpg</div><div class="ph v tilt"><img src="fotos/colegio3.jpg" alt="" onerror="this.remove()">fotos/colegio3.jpg</div></div></div>
+  <div class="card rv"><h2 class="oro">BTH · Sistemas Informáticos</h2><p>Técnico Medio en Sistemas Informáticos: formación en computación, redes, programación y mantenimiento, lista para el trabajo y la universidad.</p></div>
+</section>
+
+<section class="page" id="galeria">
+  <button class="back" data-go="inicio">← Volver al inicio</button>
+  <h1 class="oro ext" style="font-size:2.4rem">Galería</h1>
+  <p class="sub">Recuerdos para toda la eternidad</p>
+  <div class="grid" id="gg"></div>
+</section>
+
+<section class="page" id="confirmar">
+  <button class="back" data-go="inicio">← Volver al inicio</button>
+  <div class="card rv"><h2 class="oro">Confirma tu asistencia</h2>
+    <p>Llena tus datos y se abrirá WhatsApp con tu mensaje listo para enviar.</p>
+    <input id="nom" placeholder="Tu nombre completo" autocomplete="name">
+    <select id="acom"><option>Voy solo/a</option><option>Con 1 acompañante</option><option>Con 2 acompañantes</option><option>Con 3 acompañantes</option><option>Con 4 o más</option></select>
+    <button class="btn oro" style="width:100%;margin-top:12px" id="wa">Enviar por WhatsApp</button></div>
+</section>
+</main>
+
+<nav>
+  <button data-go="inicio" class="on">Inicio</button>
+  <button data-go="invitacion">Invitación</button>
+  <button data-go="a">6to A</button>
+  <button data-go="b">6to B</button>
+  <button data-go="colegio">Colegio</button>
+</nav>
+
+<div class="visor" id="visor">
+  <button class="v-x" id="vx" aria-label="Cerrar">×</button>
+  <button class="v-p" id="vp" aria-label="Anterior">‹</button>
+  <img id="vimg" alt="">
+  <button class="v-n" id="vn" aria-label="Siguiente">›</button>
+</div>
+
+<script>
+/* ===== CONFIGURACIÓN ===== */
+const CFG={
+  fecha:"2026-12-11T08:00:00-04:00",
+  whatsapp:"59174412748", // tu número con código de país, sin +
+  A:["ARAMAYO PACO MARIBEL","AVALOS RODAS KEVIN","CARBALLO CONDORI PEDRO","CHAVEZ FLORES SEBASTIAN","ESTRADA GONZALES LEONIDAS","JIMENEZ ARAMAYO CLAUDIO","MAMANI GOMEZ BRISA JULIETA","MARIN ESPINOZA LIZ ALINA","MARIN ZEGARRA NICOL","MARTINEZ FLORES ALEX SANDRO","MERCADO VARGAS LUIS MARIO","OCHOA PAREDES MARITZA","PADILLA OVANDO GELVIN","PAREDES MARIN LIZETH","RENGIPO SIFUENTES JUAN CARLOS","SALAZAR DURAN JHOJANN ANICETO","VARGAS AGUILAR LUIS ARMANDO","VELA CONDORI ALEX ROLY"],
+  B:["FLORES GONZALES JHONNY","GONZALES ESTRADA MARIO","LAIRANA GONZALES LUCIA MARCIA","PADILLA CHURATA SERGIO","PINTO AVENDAÑO FABIANA","QUISPE CACERES ARIEL","RODAS CACERES NOELIA ELIZABETH","SAAVEDRA GARCIA SANTIAGO","SALAZAR QUISPE SAMUEL","SEGARRA ALVAREZ LAURA DENISSE","TERAN ALVAREZ FABIANA","VELA ZORRILLA LEYDI","VELA ZORRILLA DORIS","VILLARPANDO MELENDRES ANJHELINA EMILY","ZARATE RIVERA DELIA"],
+  fotosA:6,fotosB:6,fotosGaleria:8
+};
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+/* Navegación */
+function go(id){
+  $$(".page").forEach(p=>p.classList.toggle("on",p.id===id));
+  $$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===id));
+  scrollTo({top:0});history.replaceState(null,"","#"+id);
+  boom(innerWidth/2,innerHeight/2,16);observar();
+}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-go]");if(t)go(t.dataset.go)});
+
+/* Listas (los dos apellidos en negrita, luego los nombres) y fotos */
+function lista(sel,arr){$(sel).innerHTML=arr.map((n,i)=>{const p=n.split(" ");const ap=p.slice(0,2).join(" "),no=p.slice(2).join(" ");return `<li style="--i:${i}"><span><b>${ap}</b> ${no}</span></li>`}).join("")}
+lista("#la",CFG.A);lista("#lb",CFG.B);
+$("#ca").textContent=CFG.A.length+" egresados";$("#cb").textContent=CFG.B.length+" egresados";
+function fotos(c,pre,n){$(c).innerHTML=Array.from({length:n},(_,i)=>`<div class="ph v tilt rv"><img src="fotos/${pre}-${i+1}.jpg" alt="Foto ${i+1}" loading="lazy" onerror="this.remove()">fotos/${pre}-${i+1}.jpg</div>`).join("")}
+fotos("#ga","6a",CFG.fotosA);fotos("#gb","6b",CFG.fotosB);fotos("#gg","galeria",CFG.fotosGaleria);
+
+/* Moneda 3D giratoria con grosor */
+$("#coin").innerHTML=Array.from({length:6},(_,i)=>`<i style="transform:translateZ(${-5+i*2}px)"></i>`).join("")+`<i style="transform:translateZ(6px)">2026</i><i class="b">2026</i>`;
+
+/* Cuenta regresiva */
+function tick(){let t=Math.max(0,new Date(CFG.fecha)-Date.now());
+  $("#d").textContent=Math.floor(t/864e5);$("#h").textContent=Math.floor(t/36e5)%24;$("#m").textContent=Math.floor(t/6e4)%60;$("#s").textContent=Math.floor(t/1e3)%60}
+setInterval(tick,1000);tick();
+
+/* Aparición al hacer scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1});
+function observar(){$$(".page.on .rv,.page.on .lista").forEach(el=>io.observe(el))}observar();
+
+/* Inclinación 3D con brillo (puntero) */
+if(!reduce)document.addEventListener("pointermove",e=>{
+  const el=e.target.closest(".tilt");
+  $$(".tilt.hot").forEach(x=>{if(x!==el){x.classList.remove("hot");x.style.transform="";x.style.setProperty("--go",0)}});
+  if(!el||e.pointerType==="touch")return;
+  const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  el.classList.add("hot");
+  el.style.transform=`perspective(800px) rotateX(${(.5-y)*14}deg) rotateY(${(x-.5)*14}deg) translateZ(10px)`;
+  el.style.setProperty("--gx",x*100+"%");el.style.setProperty("--gy",y*100+"%");el.style.setProperty("--go",1)});
+/* Título 3D que sigue la inclinación del celular o el mouse */
+function mover(rx,ry){$("#hero").style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`}
+if(!reduce){
+  addEventListener("pointermove",e=>{if(e.pointerType!=="touch")mover((.5-e.clientY/innerHeight)*10,(e.clientX/innerWidth-.5)*16)});
+  addEventListener("deviceorientation",e=>{if(e.gamma!=null)mover(Math.max(-8,Math.min(8,(e.beta-50)/-6)),Math.max(-14,Math.min(14,e.gamma/3)))})}
+
+/* Toast, WhatsApp y compartir */
+function toast(t){const x=$("#toast");x.textContent=t;x.classList.add("s");setTimeout(()=>x.classList.remove("s"),2600)}
+$("#wa").onclick=()=>{const n=$("#nom").value.trim();if(!n){toast("Escribe tu nombre");return}
+  const m=`Hola, soy ${n}. Confirmo mi asistencia al acto de graduación AETÉRNUM 2026 (${$("#acom").value}).`;
+  boom(innerWidth/2,innerHeight/2,50);open(`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(m)}`,"_blank")};
+$("#share").onclick=async()=>{const d={title:"AETÉRNUM 2026",text:"Estás invitado al acto de graduación AETÉRNUM 2026. Colegio 25 de Mayo, Sopachuy. Viernes 11 de diciembre, 8:00 a.m.",url:location.href};
+  try{navigator.share?await navigator.share(d):(await navigator.clipboard.writeText(d.text+" "+d.url),toast("Enlace copiado"))}catch(e){}};
+
+/* Partículas doradas con profundidad (optimizado: tope de 60, pausa si la pestaña está oculta) */
+const cv=$("#fx"),cx=cv.getContext("2d");let P=[],W,H;
+function rs(){const r=Math.min(devicePixelRatio,2);W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0)}rs();addEventListener("resize",rs);
+const col=["#e2b556","#fff3c4","#b3122b","#ffffff"];
+function boom(x,y,n){if(reduce)return;for(let i=0;i<n&&P.length<160;i++){const a=Math.random()*6.28,v=2+Math.random()*6;P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,g:.16,r:2+Math.random()*3,c:col[i%4],l:1,d:.014})}}
+function amb(){if(P.length<60&&Math.random()<.25){const z=.4+Math.random()*1.2;P.push({x:Math.random()*W,y:H+10,vx:(Math.random()-.5)*.4*z,vy:-.5*z-.3,g:0,r:z*1.6,c:"#e2b556",l:.8,d:.0018})}}
+(function loop(){requestAnimationFrame(loop);if(document.hidden||reduce)return;
+  cx.clearRect(0,0,W,H);amb();
+  P=P.filter(p=>p.l>0&&p.y>-20);
+  for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.l-=p.d;cx.globalAlpha=Math.max(p.l,0);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.28);cx.fill()}
+})();
+addEventListener("pointerdown",e=>{if(e.target.closest(".btn"))boom(e.clientX,e.clientY,24)});
+setTimeout(()=>boom(innerWidth/2,innerHeight/3,70),500);
+if(location.hash&&$(location.hash))go(location.hash.slice(1));
+
+/* Visor de fotos a pantalla completa */
+let VL=[],VI=0;
+function ver(i){VI=(i+VL.length)%VL.length;$("#vimg").src=VL[VI].src;$("#visor").classList.add("on");document.body.style.overflow="hidden"}
+function cerrar(){$("#visor").classList.remove("on");document.body.style.overflow=""}
+document.addEventListener("click",e=>{
+  const im=e.target.closest(".ph img");
+  if(im){VL=[...$$(".page.on .ph img")];ver(VL.indexOf(im))}
+});
+$("#vx").onclick=cerrar;
+$("#vp").onclick=()=>ver(VI-1);
+$("#vn").onclick=()=>ver(VI+1);
+$("#visor").addEventListener("click",e=>{if(e.target.id==="visor")cerrar()});
+addEventListener("keydown",e=>{if(!$("#visor").classList.contains("on"))return;
+  if(e.key==="Escape")cerrar();if(e.key==="ArrowLeft")ver(VI-1);if(e.key==="ArrowRight")ver(VI+1)});
+let tx=0;
+$("#visor").addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});
+$("#visor").addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)ver(VI+(d<0?1:-1))});
+
+</script>
+</body>
+</html>
